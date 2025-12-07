@@ -6,8 +6,14 @@ body {
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background: white;
+  background: rgb(2, 2, 17);
   margin: 0;
+  color: white;
+}
+
+#author {
+  display: block;
+  margin-top: 30px;
 }
 
 .container {
@@ -27,7 +33,7 @@ body {
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 } */
 
-#btn {
+.btn {
   padding: 10px 20px;
   background-color: blue;
   font-size: 30px;
@@ -37,6 +43,15 @@ body {
   border: none;
 }
 
-#btn:hover {
+.btn:hover {
   background-color: darkblue;
+}
+
+.quote {
+  font-style: italic;
+}
+
+.quote::before,
+.quote::after {
+  content: ggg '"';
 }
