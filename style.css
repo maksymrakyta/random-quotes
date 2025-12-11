@@ -14,7 +14,6 @@ body {
 .author {
   display: block;
   margin-top: 30px;
-  font-style: italic;
 }
 
 .container {
@@ -60,7 +59,9 @@ body {
 .favorites-container {
   display: flex;
   flex-wrap: wrap;
-  justify-self: center;
+  justify-content: center; /* centers cards horizontally */
+  gap: 16px; /* optional: spacing between cards */
+  width: 100%;
 }
 
 .favorite-card {
@@ -75,4 +76,10 @@ body {
 
 #toggle-favorite-btn {
   display: none;
+}
+
+.star-icon {
+  font-size: 30px;
+  color: gold;
+  cursor: pointer;
 }
