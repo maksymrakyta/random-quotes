@@ -4,6 +4,7 @@ import {
   showFavoriteCard,
   toggleFavoriteIcon,
 } from './src/favoritesHandler.js';
+import { generateRandomInt } from './src/utils.js';
 
 const quoteText = document.getElementById('quote');
 const quoteAuthorElement = document.getElementById('quote-author');
@@ -14,16 +15,12 @@ const favoritesContainer = document.getElementById('favorites-container');
 let currentQuoteIndex;
 
 function getRandomQuote() {
-  currentQuoteIndex = Math.floor(Math.random() * quotes.length);
-  const randomQuote = quotes[currentQuoteIndex];
-  console.log(currentQuoteIndex);
-  // const { quote, author: quoteAuthor } = randomQuote;
-  quoteText.textContent = randomQuote.quote;
-  quoteAuthorElement.textContent = randomQuote.author;
-  toggleFavoriteIcon(randomQuote.isFavorite, toggleFavoriteBtn);
-  // toggleFavoriteBtn.textContent = randomQuote.isFavorite
-  //   ? 'Remove from favorite'
-  //   : 'Add to favorite';
+  const randomIndex = generateRandomInt(quotes);
+  const { quote, author, isFavorite } = quotes[randomIndex];
+  currentQuoteIndex = randomIndex;
+  quoteText.textContent = quote;
+  quoteAuthorElement.textContent = author;
+  toggleFavoriteIcon(isFavorite, toggleFavoriteBtn);
   toggleFavoriteBtn.style.display = 'inline-block';
 }
 
