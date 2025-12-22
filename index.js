@@ -14,7 +14,6 @@ hideFavoriteBtn(favoriteBtn);
 favoriteBtn.addEventListener('click', () =>
   toggleFavorite(currentQuote, favoriteBtn, favoritesContainer)
 );
-
 const generateBtn = document.getElementById('generateBtn');
 generateBtn.addEventListener('click', () =>
   handleQuote(quotes, setCurrentQuote)
