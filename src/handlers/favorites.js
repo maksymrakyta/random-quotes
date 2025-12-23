@@ -1,45 +1,63 @@
-import { favoriteBtn } from '../../index.js';
+import { quoteFavoriteBtn } from '../../index.js';
 
 function toggleFavorite(quote, btn, container) {
   quote.isFavorite = !quote.isFavorite;
-  toggleFavoriteBtnIcon(quote.isFavorite, btn);
+  toggleFavoriteBtnIcon(quote.isFavorite);
   if (quote.isFavorite) {
     showFavoriteCard(quote, container);
   } else {
-    hideFavoriteCard(quote.id);
+    removeFavoriteCard(quote.id);
   }
 }
 
 function handleFavorite(isFavorite) {
-  showFavoriteBtm(favoriteBtn);
-  toggleFavoriteBtnIcon(isFavorite, favoriteBtn);
+  showFavoriteBtn(quoteFavoriteBtn);
+  toggleFavoriteBtnIcon(isFavorite, quoteFavoriteBtn);
 }
-function toggleFavoriteBtnIcon(isFavorite, el) {
-  el.classList.toggle('fa', isFavorite);
-  el.classList.toggle('far', !isFavorite);
-}
-
-function showFavoriteBtm(btn) {
-  btn.style.display = 'inline-block';
+function toggleFavoriteBtnIcon(isFavorite) {
+  quoteFavoriteBtn.classList.toggle('fa', isFavorite);
+  quoteFavoriteBtn.classList.toggle('far', !isFavorite);
 }
 
-function hideFavoriteBtn(btn) {
-  btn.style.display = 'none';
+function showFavoriteBtn() {
+  quoteFavoriteBtn.style.display = 'inline-block';
+}
+
+function hideFavoriteBtn() {
+  quoteFavoriteBtn.style.display = 'none';
+}
+
+function removeFavoriteQuote(quote) {
+  quote.isFavorite = false;
+  removeFavoriteCard(quote.id);
+  const currentQuote = document.querySelector('[data-current-quote-id]');
+  const currentQuoteId = currentQuote.dataset.currentQuoteId;
+  if (currentQuoteId === quote.id) {
+    toggleFavoriteBtnIcon(quote.isFavorite);
+  }
 }
 
 function showFavoriteCard(quote, container) {
-  const { id, text, author } = quote;
+  let { id, text, author, isFavorite } = quote;
   const favoriteCard = document.createElement('div');
   favoriteCard.classList.add('favorite-card');
-  favoriteCard.dataset.quoteId = id;
+  favoriteCard.dataset.favoriteQuoteId = id;
   favoriteCard.innerHTML = `
-       <p class="quote"> ${text}</p>
-       <p class="author">${author}</p>`;
+  <div class="fav-card-content">
+       <p class="quote">${text}</p>
+       <p class="author">${author}</p>
+  </div>
+       <button class="btn btn-danger">Remove from favorites  <i class="far fa-trash-alt"></i></button>`;
   container.appendChild(favoriteCard);
+
+  const removeBtn = favoriteCard.querySelector('.btn-danger');
+  removeBtn.addEventListener('click', () => removeFavoriteQuote(quote));
 }
 
-function hideFavoriteCard(id) {
-  const card = document.querySelector(`.favorite-card[data-quote-id="${id}"]`);
+function removeFavoriteCard(id) {
+  const card = document.querySelector(
+    `.favorite-card[data-favorite-quote-id="${id}"]`
+  );
   // card && card.remove();
   if (card) {
     card.remove();
