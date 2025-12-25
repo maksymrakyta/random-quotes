@@ -1,10 +1,11 @@
 import { quoteFavoriteBtn } from '../../index.js';
 
-function toggleFavorite(quote, btn, container) {
-  quote.isFavorite = !quote.isFavorite;
+function toggleFavorite(quote, setCurrentQuote, container) {
+  const shouldToggleIsFavorite = true;
+  setCurrentQuote(quote, shouldToggleIsFavorite);
   toggleFavoriteBtnIcon(quote.isFavorite);
   if (quote.isFavorite) {
-    showFavoriteCard(quote, container);
+    showFavoriteCard(quote, container, setCurrentQuote);
   } else {
     removeFavoriteCard(quote.id);
   }
@@ -12,7 +13,7 @@ function toggleFavorite(quote, btn, container) {
 
 function handleFavorite(isFavorite) {
   showFavoriteBtn(quoteFavoriteBtn);
-  toggleFavoriteBtnIcon(isFavorite, quoteFavoriteBtn);
+  toggleFavoriteBtnIcon(isFavorite);
 }
 function toggleFavoriteBtnIcon(isFavorite) {
   quoteFavoriteBtn.classList.toggle('fa', isFavorite);
@@ -27,17 +28,20 @@ function hideFavoriteBtn() {
   quoteFavoriteBtn.style.display = 'none';
 }
 
-function removeFavoriteQuote(quote) {
-  quote.isFavorite = false;
+function removeFavoriteQuote(quote, setCurrentQuote) {
+  const shouldToggleIsFavorite = true;
+  setCurrentQuote(quote, shouldToggleIsFavorite);
   removeFavoriteCard(quote.id);
   const currentQuote = document.querySelector('[data-current-quote-id]');
   const currentQuoteId = currentQuote.dataset.currentQuoteId;
   if (currentQuoteId === quote.id) {
     toggleFavoriteBtnIcon(quote.isFavorite);
   }
+  quote.isFavorite = true;
+  setCurrentQuote(quote, true);
 }
 
-function showFavoriteCard(quote, container) {
+function showFavoriteCard(quote, container, setCurrentQuote) {
   let { id, text, author, isFavorite } = quote;
   const favoriteCard = document.createElement('div');
   favoriteCard.classList.add('favorite-card');
@@ -51,7 +55,9 @@ function showFavoriteCard(quote, container) {
   container.appendChild(favoriteCard);
 
   const removeBtn = favoriteCard.querySelector('.btn-danger');
-  removeBtn.addEventListener('click', () => removeFavoriteQuote(quote));
+  removeBtn.addEventListener('click', () =>
+    removeFavoriteQuote(quote, setCurrentQuote)
+  );
 }
 
 function removeFavoriteCard(id) {
@@ -64,4 +70,4 @@ function removeFavoriteCard(id) {
   }
 }
 
-export { handleFavorite, toggleFavorite, hideFavoriteBtn };
+export { handleFavorite, toggleFavorite, hideFavoriteBtn, showFavoriteCard };
